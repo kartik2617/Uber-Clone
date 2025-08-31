@@ -1,0 +1,28 @@
+# Node.js dependencies (backend)
+backend/node_modules/
+
+# Frontend dependencies (if using Node.js or npm/yarn for frontend too)
+frontend/node_modules/
+
+# Build output (frontend)
+frontend/build/
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables files
+.env
+backend/.env
+frontend/.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders/files (add yours if you want)
+.vscode/
+.idea/
