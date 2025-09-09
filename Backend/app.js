@@ -1,14 +1,21 @@
-const express = require('express');
+const dotenv = require("dotenv");
+dotenv.config();
+const express = require("express");
+const cors = require("cors");
 const app = express();
-const port = process.env.PORT || 3000;
+const connectToDb = require("./db/db");
+const userRoutes = require("./routes/user.routes");
 
-app.get('/', (req, res) => {
-  res.send(`
-    <h1>👋 Welcome to VelyaAI Backend Server</h1>
-    <p>This is the backend service powering the VelyaAI platform.</p>
-  `);
+connectToDb();
+
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.get("/", (req, res) => {
+  res.send("Hello World!");
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+app.use("/users", userRoutes);
+
+module.exports = app;
